@@ -1,0 +1,28 @@
+{
+  "name": "technical-seo-audit-tool",
+  "version": "1.0.0",
+  "description": "A professional Technical SEO Website Audit Tool built with Node.js, Cheerio, and vanilla HTML5/CSS3/JavaScript.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  },
+  "keywords": [
+    "seo",
+    "technical-seo",
+    "website-audit",
+    "robots-txt",
+    "sitemap",
+    "cheerio",
+    "nodejs"
+  ],
+  "license": "MIT"
+}

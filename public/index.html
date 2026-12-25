@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical SEO Website Audit Tool</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+            <path d="m8 11 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TechSEO Audit</span>
+          <span class="brand-sub">Website Analyzer</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" type="button" data-view="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="checks">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>Technical Checks</span>
+          <span class="nav-badge" id="badgeChecks"></span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="links">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>Internal Links</span>
+          <span class="nav-badge" id="badgeLinks"></span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="images">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>Images &amp; Alt</span>
+          <span class="nav-badge" id="badgeImages"></span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="robots">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="12" y2="17"></line></svg>
+          <span>Robots.txt</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="sitemap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>XML Sitemap</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="recommendations">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z"></path></svg>
+          <span>Recommendations</span>
+          <span class="nav-badge" id="badgeRecs"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="security-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>SSRF-Protected Live Fetch</span>
+        </div>
+        <p class="footer-meta">Private IPs, localhost &amp; internal networks are blocked.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header / Audit Input Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="viewTitle">Technical SEO Website Audit Tool</h1>
+            <p id="viewSubtitle" class="page-subtitle">Analyze crawlability, indexability, and on-page technical signals in real time</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="exportCsvBtn" type="button" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- URL Audit Form Bar -->
+      <section class="audit-bar" aria-label="Website Audit Form">
+        <form id="auditForm" class="audit-form" novalidate>
+          <div class="url-input-wrap">
+            <svg class="url-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <input
+              type="url"
+              id="urlInput"
+              name="url"
+              placeholder="Enter website URL (e.g. https://example.com)"
+              autocomplete="url"
+              spellcheck="false"
+              required
+            >
+          </div>
+          <button class="btn btn-primary" id="runAuditBtn" type="submit">
+            <span class="btn-label">Run Audit</span>
+          </button>
+        </form>
+        <div id="auditMetaBar" class="audit-meta-bar hidden"></div>
+      </section>
+
+      <!-- Status / Error / Loading Banner -->
+      <div class="content-wrap">
+        <div id="alertBanner" class="alert-banner hidden" role="alert"></div>
+
+        <div id="loadingState" class="loading-card hidden" aria-live="polite">
+          <div class="spinner"></div>
+          <div>
+            <h3>Running live technical SEO audit…</h3>
+            <p id="loadingStep">Validating URL, checking SSRF rules, fetching HTML, robots.txt, XML sitemap, and internal links.</p>
+          </div>
+        </div>
+
+        <!-- Empty Welcome State -->
+        <section id="emptyState" class="empty-state">
+          <div class="empty-hero">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <circle cx="11.5" cy="14.5" r="2.5"></circle>
+                <line x1="13.5" y1="16.5" x2="16" y2="19"></line>
+              </svg>
+            </div>
+            <h2>Ready to audit a live website</h2>
+            <p class="empty-desc">
+              Enter any publicly accessible URL above to run 12 technical SEO checks powered by live HTTP fetching and Cheerio HTML parsing. No mock data is ever shown.
+            </p>
+            <div class="feature-grid">
+              <div class="feature-tile">
+                <strong>On-Page &amp; Meta Checks</strong>
+                <span>Title tags (missing/duplicate), meta descriptions, canonical tags, robots meta, H1, viewport, and image alt attributes.</span>
+              </div>
+              <div class="feature-tile">
+                <strong>Crawlability &amp; Security</strong>
+                <span>HTTP status codes, redirect chains, HTTPS availability, and broken internal link scanning.</span>
+              </div>
+              <div class="feature-tile">
+                <strong>Robots.txt &amp; Sitemap</strong>
+                <span>Reads live robots.txt rules, checks crawl restrictions, parses XML sitemaps and indexes, and counts total URLs.</span>
+              </div>
+              <div class="feature-tile">
+                <strong>Actionable CSV Reports</strong>
+                <span>Clear plain-language recommendations ranked by impact with one-click CSV report export.</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="recentHistoryEmpty" class="card hidden">
+            <div class="card-header">
+              <h3>Recent Audits (This Browser)</h3>
+              <button class="btn-link" id="clearHistoryBtn" type="button">Clear</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </section>
+
+        <!-- Dynamic Audit Views -->
+        <div id="dashboardContent" class="hidden">
+          <section class="view-panel" id="view-overview"></section>
+          <section class="view-panel hidden" id="view-checks"></section>
+          <section class="view-panel hidden" id="view-links"></section>
+          <section class="view-panel hidden" id="view-images"></section>
+          <section class="view-panel hidden" id="view-robots"></section>
+          <section class="view-panel hidden" id="view-sitemap"></section>
+          <section class="view-panel hidden" id="view-recommendations"></section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/charts.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
